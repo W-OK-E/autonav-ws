@@ -2,7 +2,48 @@
 
 This is the official repository for the **Autonav Competition Stack** for **STEVE Bot**, developed by **Project Manas** from **Manipal Institute of Technology**. This stack was successfully deployed for the **Intelligent Ground Vehicle Competition (IGVC) 2025**.
 
-The stack is built on **Ubuntu 20.04** and uses **ROS Noetic**.
+The legacy competition stack under `src/` is built on **Ubuntu 20.04** and
+**ROS Noetic**. A ROS 2 Jazzy port of the sparse Bayesian mapper and its
+simulation path is available under [`ros2_ws/`](ros2_ws/).
+
+## ROS 2 Jazzy mapper port
+
+The ROS 2 port contains the sparse occupancy-grid core, the image-mask filter,
+timestamped cloud-to-odometry transformation, and a Gazebo Harmonic simulation
+path derived from the original IGVC course and robot. It is intentionally
+scoped to the mapping pipeline; Nav2, real-robot drivers, GPS goals, and the
+rest of the ROS 1 competition stack have not yet been ported.
+
+The port source is in:
+
+- [`ros2_ws/src/sparse_mapper/`](ros2_ws/src/sparse_mapper/) — mapper core,
+  ROS 2 nodes, mask filter, and launch files.
+- [`ros2_ws/src/igvc_sim_jazzy/`](ros2_ws/src/igvc_sim_jazzy/) — Harmonic
+  asset generator, bridge, and simulator launch.
+- [`ros2_ws/scripts/`](ros2_ws/scripts/) — build, launch, static, and live
+  simulation checks.
+
+Run the ROS-independent static checks:
+
+```bash
+bash ros2_ws/scripts/test_static.sh
+```
+
+On Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic, launch the simulator and
+mapper with:
+
+```bash
+IGVC_VENV=ros2_ws/.venv bash ros2_ws/scripts/run_sim.sh
+```
+
+Then verify the live ROS/Gazebo topic contract from another terminal:
+
+```bash
+bash ros2_ws/scripts/check_sim.sh
+```
+
+See [`ros2_ws/README.md`](ros2_ws/README.md) for dependencies, virtual
+environment setup, renderer details, and diagnostics.
 
 ---
 
